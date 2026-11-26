@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+  labels:
+    app: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: 992382563238.dkr.ecr.us-east-1.amazonaws.com/frontend
+        ports:
+        - containerPort: 8080
+        env:
+        - name: BACKEND_PUBLIC_URL
+          value: "http://a510198f5e2e64326984d14ae4c13f05-290265011.us-east-1.elb.amazonaws.com:5000"
+      
